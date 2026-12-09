@@ -41,6 +41,7 @@
     }
   }
 
+  const calculator = document.querySelector(".calculator");
   const themeSelect = document.getElementById("theme-select");
   const themes = ["system", "light", "dark", "sepia"];
   let theme = "system";
@@ -110,7 +111,6 @@
 
   document.addEventListener("keydown", handleKeydown);
 
-  const calculator = document.querySelector(".calculator");
   const widgetButton = document.getElementById("widget-button");
   const placeholder = document.getElementById("widget-placeholder");
   const returnButton = document.getElementById("widget-return");
