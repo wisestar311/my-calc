@@ -127,3 +127,25 @@ button:focus-visible {
   color: var(--op-text);
   background: var(--op-bg);
 }
+
+.widget-button {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--key-bg);
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.widget-placeholder {
+  width: 260px;
+  padding: 20px;
+}
+
+[hidden] {
+  display: none !important;
+}
