@@ -79,7 +79,7 @@
     }
   });
 
-  document.addEventListener("keydown", function (event) {
+  function handleKeydown(event) {
     if (event.ctrlKey || event.altKey || event.metaKey) {
       return;
     }
@@ -88,7 +88,64 @@
       event.preventDefault();
       input(mapped);
     }
-  });
+  }
+
+  document.addEventListener("keydown", handleKeydown);
+
+  const calculator = document.querySelector(".calculator");
+  const widgetButton = document.getElementById("widget-button");
+  const placeholder = document.getElementById("widget-placeholder");
+  const returnButton = document.getElementById("widget-return");
+  let widgetWindow = null;
+  let opening = false;
+
+  function restoreCalculator() {
+    if (!widgetWindow) return;
+    widgetWindow.document.removeEventListener("keydown", handleKeydown);
+    placeholder.before(calculator);
+    placeholder.hidden = true;
+    widgetButton.hidden = false;
+    widgetWindow = null;
+    render(Calc.view(state));
+    widgetButton.focus();
+  }
+
+  if ("documentPictureInPicture" in window) {
+    widgetButton.hidden = false;
+    widgetButton.addEventListener("click", async function () {
+      if (opening || widgetWindow) return;
+      opening = true;
+      try {
+        const pip = await window.documentPictureInPicture.requestWindow({ width: 260, height: 380 });
+        widgetWindow = pip;
+        const style = pip.document.createElement("link");
+        style.rel = "stylesheet";
+        style.href = new URL("src/style.css", document.baseURI).href;
+        pip.document.head.appendChild(style);
+        pip.document.addEventListener("keydown", handleKeydown);
+        pip.addEventListener("pagehide", restoreCalculator, { once: true });
+        widgetButton.hidden = true;
+        placeholder.hidden = false;
+        pip.document.body.appendChild(calculator);
+        render(Calc.view(state));
+      } catch (_) {
+        if (widgetWindow) {
+          const failedWindow = widgetWindow;
+          restoreCalculator();
+          failedWindow.close();
+        }
+      } finally {
+        opening = false;
+      }
+    });
+    returnButton.addEventListener("click", function () {
+      if (widgetWindow) {
+        const pip = widgetWindow;
+        restoreCalculator();
+        pip.close();
+      }
+    });
+  }
 
   render(Calc.view(state));
 })();

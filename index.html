@@ -18,6 +18,7 @@
           aria-label="계산 방식: 우선순위 (2+3×4=14). 눌러서 순서대로 방식으로 전환"
         >×÷우선</button>
         <div class="expression" id="expression"></div>
+        <button type="button" id="widget-button" class="widget-button" hidden title="위젯으로 보내기 — 항상 위 작은 창으로 띄우기" aria-label="위젯으로 보내기 — 항상 위 작은 창으로 띄우기">⧉</button>
       </div>
       <div class="display" id="display" aria-live="polite">0</div>
     </div>
@@ -44,6 +45,10 @@
       <button type="button" class="operator" data-key="=" aria-label="계산">=</button>
     </div>
   </main>
+  <div id="widget-placeholder" class="widget-placeholder" hidden>
+    <p>위젯으로 보냈습니다</p>
+    <button type="button" id="widget-return">돌려받기</button>
+  </div>
   <script src="src/calc.js"></script>
   <script src="src/ui.js"></script>
 </body>
