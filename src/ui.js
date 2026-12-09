@@ -41,6 +41,23 @@
     }
   }
 
+  const themeSelect = document.getElementById("theme-select");
+  const themes = ["system", "light", "dark", "sepia"];
+  let theme = "system";
+  try {
+    const saved = localStorage.getItem("mycalc.theme");
+    if (themes.includes(saved)) theme = saved;
+  } catch (_) {}
+  function applyTheme() {
+    calculator.dataset.theme = theme;
+    themeSelect.value = theme;
+  }
+  themeSelect.addEventListener("change", function () {
+    theme = themes.includes(themeSelect.value) ? themeSelect.value : "system";
+    applyTheme();
+    try { localStorage.setItem("mycalc.theme", theme); } catch (_) {}
+  });
+
   let state = Calc.createState({ mode: loadSavedMode() });
   const display = document.getElementById("display");
   const expression = document.getElementById("expression");
@@ -80,6 +97,7 @@
   });
 
   function handleKeydown(event) {
+    if (event.target.closest && event.target.closest("select, input, textarea, [contenteditable]")) return;
     if (event.ctrlKey || event.altKey || event.metaKey) {
       return;
     }
@@ -147,5 +165,6 @@
     });
   }
 
+  applyTheme();
   render(Calc.view(state));
 })();
