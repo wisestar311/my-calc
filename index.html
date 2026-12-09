@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>my-calc</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <main class="calculator" aria-label="계산기">
+    <div class="screen">
+      <div class="screen-top">
+        <button
+          type="button"
+          class="mode-toggle"
+          id="mode-toggle"
+          title="우선순위 방식 (2+3×4=14) — 눌러서 입력 순서 방식으로 전환"
+          aria-label="계산 방식: 우선순위 (2+3×4=14). 눌러서 순서대로 방식으로 전환"
+        >×÷우선</button>
+        <div class="expression" id="expression"></div>
+      </div>
+      <div class="display" id="display" aria-live="polite">0</div>
+    </div>
+    <div class="keys">
+      <button type="button" data-key="clear" aria-label="전체 지우기">AC</button>
+      <button type="button" data-key="back" aria-label="한 글자 지우기">⌫</button>
+      <button type="button" data-key="%" aria-label="퍼센트">%</button>
+      <button type="button" class="operator" data-key="/" aria-label="나누기">÷</button>
+      <button type="button" data-key="7" aria-label="7">7</button>
+      <button type="button" data-key="8" aria-label="8">8</button>
+      <button type="button" data-key="9" aria-label="9">9</button>
+      <button type="button" class="operator" data-key="*" aria-label="곱하기">×</button>
+      <button type="button" data-key="4" aria-label="4">4</button>
+      <button type="button" data-key="5" aria-label="5">5</button>
+      <button type="button" data-key="6" aria-label="6">6</button>
+      <button type="button" class="operator" data-key="-" aria-label="빼기">−</button>
+      <button type="button" data-key="1" aria-label="1">1</button>
+      <button type="button" data-key="2" aria-label="2">2</button>
+      <button type="button" data-key="3" aria-label="3">3</button>
+      <button type="button" class="operator" data-key="+" aria-label="더하기">+</button>
+      <button type="button" data-key="neg" aria-label="부호 전환">±</button>
+      <button type="button" data-key="0" aria-label="0">0</button>
+      <button type="button" data-key="." aria-label="소수점">.</button>
+      <button type="button" class="operator" data-key="=" aria-label="계산">=</button>
+    </div>
+  </main>
+  <script src="src/calc.js"></script>
+  <script src="src/ui.js"></script>
+</body>
+</html>
