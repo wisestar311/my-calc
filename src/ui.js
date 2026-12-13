@@ -49,9 +49,26 @@
     const saved = localStorage.getItem("mycalc.theme");
     if (themes.includes(saved)) theme = saved;
   } catch (_) {}
+  // "system"은 운영체제 밝기 설정에 따라 실제로 보일 테마(light/dark)로 바꿔 data-theme에 붙인다.
+  // 그래서 style.css에는 다크 색이 [data-theme="dark"] 한 곳에만 있다. index.html <head>의 짧은 스크립트도 같은 규칙을 쓴다.
+  const darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function effectiveTheme() {
+    if (theme !== "system") return theme;
+    return darkQuery && darkQuery.matches ? "dark" : "light";
+  }
+  // 계산기가 지금 들어 있는 문서(원래 탭 또는 작은 창)의 <html>에도 테마를 붙여 배경까지 바꾼다.
   function applyTheme() {
-    calculator.dataset.theme = theme;
+    const shown = effectiveTheme();
+    calculator.dataset.theme = shown;
+    calculator.ownerDocument.documentElement.dataset.theme = shown;
+    document.documentElement.dataset.theme = shown;
     themeSelect.value = theme;
+  }
+  // "시스템"을 고른 상태에서 운영체제가 라이트↔다크로 바뀌면 바로 따라간다.
+  if (darkQuery) {
+    const onSystemChange = function () { if (theme === "system") applyTheme(); };
+    if (darkQuery.addEventListener) darkQuery.addEventListener("change", onSystemChange);
+    else if (darkQuery.addListener) darkQuery.addListener(onSystemChange);
   }
   themeSelect.addEventListener("change", function () {
     theme = themes.includes(themeSelect.value) ? themeSelect.value : "system";
@@ -145,6 +162,7 @@
         widgetButton.hidden = true;
         placeholder.hidden = false;
         pip.document.body.appendChild(calculator);
+        applyTheme();
         render(Calc.view(state));
       } catch (_) {
         if (widgetWindow) {

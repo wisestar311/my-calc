@@ -153,9 +153,10 @@ button:focus-visible {
 
 .theme-control { display: flex; align-items: center; justify-content: flex-end; gap: 5px; color: var(--muted); font-size: 11px; }
 .theme-control select { border: 0; border-radius: 6px; background: var(--key-bg); color: var(--text); font: inherit; padding: 3px; }
-.calculator[data-theme="light"] { --surface: #ffffff; --text: #172033; --muted: #697386; --key-bg: #edf0f5; --op-bg: #425fc9; --op-text: #ffffff; --focus: #244bd2; color-scheme: light; }
-.calculator[data-theme="dark"] { --surface: #202631; --text: #f1f3f7; --muted: #bdc6d5; --key-bg: #343d4c; --op-bg: #6b82e4; --op-text: #101728; --focus: #9eb0ff; color-scheme: dark; }
-.calculator[data-theme="sepia"] { --surface: #f5ead5; --text: #493526; --muted: #765c45; --key-bg: #e6d4b6; --op-bg: #805638; --op-text: #fffaf0; --focus: #754327; color-scheme: light; }
-@media (prefers-color-scheme: dark) {
-  .calculator[data-theme="system"] { --surface: #202631; --text: #f1f3f7; --muted: #bdc6d5; --key-bg: #343d4c; --op-bg: #6b82e4; --op-text: #101728; --focus: #9eb0ff; color-scheme: dark; }
-}
+/* 테마: ui.js가 계산기(.calculator)와 그 계산기가 들어 있는 문서의 <html>(원래 탭·작은 창)에 같은 data-theme을 붙인다.
+   그래서 계산기뿐 아니라 페이지·작은 창 배경(--bg)도 함께 바뀐다.
+   data-theme에는 "실제로 보일 테마"(light/dark/sepia)만 붙는다. "시스템"은 ui.js와 index.html <head> 스크립트가
+   운영체제 설정을 보고 light 또는 dark로 바꿔 붙이므로, 다크 색은 아래 [data-theme="dark"] 한 곳에서만 고치면 된다. */
+[data-theme="light"] { --bg: #eef1f6; --surface: #ffffff; --text: #172033; --muted: #697386; --key-bg: #edf0f5; --op-bg: #425fc9; --op-text: #ffffff; --focus: #244bd2; color-scheme: light; }
+[data-theme="dark"] { --bg: #11151c; --surface: #202631; --text: #f1f3f7; --muted: #bdc6d5; --key-bg: #343d4c; --op-bg: #6b82e4; --op-text: #101728; --focus: #9eb0ff; color-scheme: dark; }
+[data-theme="sepia"] { --bg: #e4d3b4; --surface: #f5ead5; --text: #493526; --muted: #765c45; --key-bg: #e6d4b6; --op-bg: #805638; --op-text: #fffaf0; --focus: #754327; color-scheme: light; }

@@ -4,6 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>my-calc</title>
+  <script>
+    // 저장된 테마를 화면을 그리기 전에 먼저 붙여, 다크 테마일 때 밝은 화면이 잠깐 번쩍이는 것을 막는다.
+    // 규칙은 src/ui.js의 effectiveTheme()과 같다: "system"은 운영체제 설정에 따라 light/dark로 바꿔 붙인다.
+    (function () {
+      var theme = "system";
+      try { theme = localStorage.getItem("mycalc.theme") || "system"; } catch (_) {}
+      if (["system", "light", "dark", "sepia"].indexOf(theme) < 0) theme = "system";
+      if (theme === "system") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
   <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
